@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Plaza Café — Carta Digital Interactiva</title>
+  <meta name="description" content="Carta digital interactiva de Plaza Café, C.C. Fundadores, Manizales. Café 100% Colombiano desde 2006." />
+
+  <!-- Google Fonts: Editorial Vintage Café Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1A1817',
+            coffee: '#3B312B',
+            parchment: '#F4EFE6',
+            parchmentDark: '#E8DFD1',
+            petrol: '#2D4F4A',
+            terracotta: '#8C563E',
+            gold: '#B68D58',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & AMBIENT TABLE BACKGROUND
+       ========================================================================== */
+    :root {
+      --bg-espresso-1: #1A1817;
+      --bg-espresso-2: #262220;
+      --paper-bg: #F4EFE6;
+      --paper-border: #E8DFD1;
+      --ink-dark: #1A1817;
+      --ink-coffee: #3B312B;
+      --accent-petrol: #2D4F4A;
+      --accent-terracotta: #8C563E;
+      --accent-gold: #B68D58;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #2b2623 0%, #1A1817 65%, #12100f 100%);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Hide scrollbars cleanly where desired */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom subtle scrollbar inside paper pages */
+    .paper-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .paper-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .paper-scroll::-webkit-scrollbar-thumb {
+      background: rgba(140, 86, 62, 0.28);
+      border-radius: 9999px;
+    }
+
+    /* ==========================================================================
+       ARTISANAL PAPER TEXTURE & NOTEBOOK SPINE
+       ========================================================================== */
+    .paper-sheet {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(59, 49, 43, 0.035) 1px, transparent 0),
+        linear-gradient(90deg, rgba(26, 24, 23, 0.08) 0%, rgba(26, 24, 23, 0.02) 3%, rgba(255, 255, 255, 0) 10%, rgba(26, 24, 23, 0.025) 100%);
+      background-size: 18px 18px, 100% 100%;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 4px 14px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(182, 141, 88, 0.25);
+    }
+
+    .paper-sheet-left {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(59, 49, 43, 0.035) 1px, transparent 0),
+        linear-gradient(270deg, rgba(26, 24, 23, 0.13) 0%, rgba(26, 24, 23, 0.03) 5%, rgba(255, 255, 255, 0) 14%);
+      background-size: 18px 18px, 100% 100%;
+    }
+
+    .paper-sheet-right {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(59, 49, 43, 0.035) 1px, transparent 0),
+        linear-gradient(90deg, rgba(26, 24, 23, 0.13) 0%, rgba(26, 24, 23, 0.03) 5%, rgba(255, 255, 255, 0) 14%);
+      background-size: 18px 18px, 100% 100%;
+    }
+
+    /* Luxury Dark Cover Texture */
+    .cover-sheet {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(45, 79, 74, 0.42) 0%, rgba(26, 24, 23, 0.96) 72%),
+        linear-gradient(145deg, #212927 0%, #1A1817 55%, #161413 100%);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(182, 141, 88, 0.35);
+    }
+
+    /* Stitched Left Spine Binding (Mobile & Cover) */
+    .notebook-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 14px;
+      background: linear-gradient(90deg, #12100f 0%, #2b2522 45%, #1A1817 100%);
+      border-right: 1px solid rgba(182, 141, 88, 0.35);
+      z-index: 25;
+      pointer-events: none;
+    }
+    .notebook-spine::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 6px;
+      width: 2px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(182, 141, 88, 0.55) 0px,
+        rgba(182, 141, 88, 0.55) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+
+    /* Stacked paper edge illusion on the right */
+    .paper-stack-edge {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      right: -5px;
+      width: 5px;
+      background: repeating-linear-gradient(
+        to right,
+        #E8DFD1 0px,
+        #E8DFD1 1px,
+        #d6cab8 1px,
+        #d6cab8 2px
+      );
+      border-radius: 0 4px 4px 0;
+      box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Subtle folded corner peel hint */
+    .corner-peel {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      z-index: 30;
+      background: linear-gradient(135deg, transparent 48%, rgba(26, 24, 23, 0.14) 50%, #E8DFD1 53%, #F4EFE6 100%);
+      border-top-left-radius: 8px;
+      box-shadow: -2px -2px 6px rgba(26, 24, 23, 0.12);
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    .corner-peel:hover {
+      width: 48px;
+      height: 48px;
+    }
+
+    /* ==========================================================================
+       3D PAGE-TURN ANIMATION ENGINE
+       ========================================================================== */
+    .flipbook-stage {
+      perspective: 2200px;
+      perspective-origin: 50% 50%;
+    }
+
+    .flip-leaf-overlay {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      z-index: 40;
+      will-change: transform;
+    }
+
+    .flip-leaf-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+
+    .flip-leaf-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(90deg, #E8DFD1 0%, #F4EFE6 35%, #ede5d8 100%);
+      box-shadow: inset 0 0 35px rgba(26, 24, 23, 0.15);
+    }
+
+    .flip-shadow-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.62s ease;
+    }
+
+    /* Mobile forward turn: right-to-left around left spine */
+    @keyframes turnNextMobile {
+      0% {
+        transform: rotateY(0deg);
+        box-shadow: -4px 0 18px rgba(0, 0, 0, 0.18);
+      }
+      45% {
+        box-shadow: -22px 0 42px rgba(0, 0, 0, 0.35);
+      }
+      100% {
+        transform: rotateY(-180deg);
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    /* Mobile backward turn: left-to-right around left spine */
+    @keyframes turnPrevMobile {
+      0% {
+        transform: rotateY(-180deg);
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      }
+      55% {
+        box-shadow: -22px 0 42px rgba(0, 0, 0, 0.35);
+      }
+      100% {
+        transform: rotateY(0deg);
+        box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+      }
+    }
+
+    /* Desktop right-page forward turn around center spine */
+    @keyframes turnNextDesktop {
+      0% {
+        transform: rotateY(0deg);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.22);
+      }
+      50% {
+        box-shadow: -26px 0 48px rgba(0, 0, 0, 0.38);
+      }
+      100% {
+        transform: rotateY(-180deg);
+        box-shadow: 8px 0 20px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    /* Desktop left-page backward turn around center spine */
+    @keyframes turnPrevDesktop {
+      0% {
+        transform: rotateY(0deg);
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.22);
+      }
+      50% {
+        box-shadow: 26px 0 48px rgba(0, 0, 0, 0.38);
+      }
+      100% {
+        transform: rotateY(180deg);
+        box-shadow: -8px 0 20px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    .anim-next-mobile {
+      transform-origin: left center;
+      animation: turnNextMobile 640ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+    }
+
+    .anim-prev-mobile {
+      transform-origin: left center;
+      animation: turnPrevMobile 640ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+    }
+
+    .anim-next-desktop {
+      transform-origin: left center;
+      animation: turnNextDesktop 660ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+    }
+
+    .anim-prev-desktop {
+      transform-origin: right center;
+      animation: turnPrevDesktop 660ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+    }
+
+    /* ==========================================================================
+       MENU TYPOGRAPHY & DOTTED LEADERS
+       ========================================================================== */
+    .price-tabular {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .dotted-leader {
+      flex: 1;
+      border-bottom: 1.5px dotted rgba(140, 86, 62, 0.38);
+      margin: 0 8px 5px 8px;
+      min-width: 14px;
+    }
+
+    /* Gentle pulse for Cover CTA */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+    .float-arrow {
+      animation: gentleFloat 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full select-none">
+
+  <!-- ========================================================================
+       TOP CATEGORY QUICK-JUMP PILL BAR
+       ======================================================================== -->
+  <header class="w-full shrink-0 z-30 bg-[#141211]/90 backdrop-blur-md border-b border-[#B68D58]/20">
+    <div class="max-w-5xl mx-auto px-3 py-2 flex items-center gap-2">
+      <button
+        onclick="goToPage(1)"
+        class="shrink-0 flex items-center gap-1.5 pr-2 border-r border-[#B68D58]/25 text-parchment hover:text-gold transition-colors"
+        aria-label="Ir a la portada"
+      >
+        <span class="w-6 h-6 rounded-full bg-espresso border border-gold/60 flex items-center justify-center text-[10px] font-display font-bold text-parchment">PC</span>
+      </button>
+
+      <nav id="categoryNav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" aria-label="Secciones de la carta">
+        <!-- Populated dynamically by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN FLIPBOOK STAGE
+       ======================================================================== -->
+  <main class="flex-1 w-full flex items-center justify-center px-3 py-3 md:px-6 md:py-5 overflow-hidden relative">
+    <div id="flipbookStage" class="flipbook-stage relative w-full h-full max-w-[460px] lg:max-w-[940px] max-h-[820px] flex items-center justify-center">
+      <!-- Book container rendered dynamically -->
+      <div id="bookContainer" class="relative w-full h-full flex items-center justify-center transition-all duration-300">
+        <!-- Pages injected here -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       DISCRETE FLOATING BOTTOM CONTROL BAR
+       ======================================================================== -->
+  <footer class="w-full shrink-0 z-30 pb-3 pt-1 px-4 flex justify-center">
+    <div class="bg-[#1A1817]/95 backdrop-blur-md border border-[#B68D58]/30 rounded-full px-3 py-1.5 shadow-2xl flex items-center gap-2 sm:gap-4 text-parchment">
+      <button
+        id="btnPrev"
+        onclick="prevPage()"
+        class="w-9 h-9 rounded-full flex items-center justify-center text-parchment/90 hover:bg-petrol/60 active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none"
+        aria-label="Página anterior"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+
+      <div id="pageIndicator" class="text-xs sm:text-sm font-medium tracking-wide text-parchment/90 min-w-[96px] text-center price-tabular">
+        Página 1 / 8
+      </div>
+
+      <button
+        id="btnNext"
+        onclick="nextPage()"
+        class="w-9 h-9 rounded-full flex items-center justify-center text-parchment/90 hover:bg-petrol/60 active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none"
+        aria-label="Página siguiente"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+
+      <div class="w-px h-5 bg-[#B68D58]/25"></div>
+
+      <button
+        onclick="openSearchModal()"
+        class="h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-medium text-gold hover:bg-gold/15 active:scale-95 transition"
+        aria-label="Buscar en la carta"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <span>Buscar</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SEARCH OVERLAY MODAL
+       ======================================================================== -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/75 backdrop-blur-sm p-4 pt-14 sm:pt-20">
+    <div class="w-full max-w-md bg-parchment rounded-2xl shadow-2xl border border-gold/40 overflow-hidden flex flex-col max-h-[75vh]">
+      <div class="p-3.5 bg-espresso text-parchment flex items-center gap-2.5 border-b border-gold/30">
+        <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar café, torta, licor, ingrediente..."
+          class="w-full bg-transparent text-sm text-parchment placeholder-parchment/50 focus:outline-none"
+          autocomplete="off"
+        />
+        <button
+          onclick="closeSearchModal()"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-parchment/70 hover:text-parchment hover:bg-white/10 transition"
+          aria-label="Cerrar buscador"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="searchResults" class="p-3 overflow-y-auto paper-scroll flex-1 space-y-2">
+        <!-- Results injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & FLIPBOOK ENGINE
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * MENU_DATA — EDITABLE MENU CONFIGURATION
+     * Modifica cualquier nombre, descripción o precio aquí mismo.
+     * Todos los precios están en Pesos Colombianos (COP).
+     * ========================================================================
+     */
+    const MENU_DATA = [
+      {
+        page: 1,
+        tabLabel: 'Portada',
+        type: 'cover',
+        title: 'Plaza Café',
+        subtitle: 'C.C. FUNDADORES · MANIZALES',
+        tagline: 'Café Bar · Panadería Artesanal · Coctelería',
+      },
+      {
+        page: 2,
+        tabLabel: 'Cafés',
+        type: 'menu',
+        header: 'Cafés',
+        subtitle: 'Espresso 100% Colombiano · Preparados al momento',
+        sections: [
+          {
+            title: 'Barra de Cafés Calientes',
+            items: [
+              { name: 'Espresso', price: '$6.900' },
+              { name: 'Macchiato', price: '$8.200', desc: 'Café, leche cremada y espumada' },
+              { name: 'Macchiato Especial', price: '$8.900', desc: 'Leche condensada o chantilly' },
+              { name: 'Cappuccino', price: '$9.600' },
+              { name: 'Cappuccino Vienés', price: '$9.600', desc: 'Con chantilly' },
+              { name: 'Cappuccino Vainilla', price: '$8.200' },
+              { name: 'Café Vainilla', price: '$7.500' },
+              { name: 'Americano Grande', price: '$8.700' },
+              { name: 'Americano Pequeño', price: '$10.200' },
+              { name: 'Latte Grande', price: '$10.200' },
+              { name: 'Latte Pequeño', price: '$7.800' },
+              { name: 'Latte Vainilla', price: '$7.600' },
+              { name: 'Miluccino', price: '$6.200', desc: 'Cappuccino con Milo' },
+              { name: 'Mocaccino', price: '$10.200', desc: 'Café, chocolate y leche espumada' },
+              { name: 'Café Moka', price: '$10.800', desc: 'Con chocolate, leche y chantilly' },
+              { name: 'Café Vienés', price: '$8.800', desc: 'Con chantilly' },
+              { name: 'Café del Campo', price: '$8.600' },
+            ]
+          }
+        ]
+      },
+      {
+        page: 3,
+        tabLabel: 'Licor y Fríos',
+        type: 'menu',
+        header: 'Cafés Especiales',
+        subtitle: 'Con carácter de licor y versiones refrescantes',
+        sections: [
+          {
+            title: 'Cafés con Licor',
+            items: [
+              { name: 'Cappuccino con Licor', price: '$16.600', desc: 'Con brandy, whisky, amaretto, Baileys, ron o Cheers' },
+              { name: 'Café Manizaleño', price: '$13.200', desc: 'Con aguardiente, ron y miel', badge: 'Recomendado' },
+              { name: 'Carajillo', price: '$15.200', desc: 'Café con brandy, whisky, amaretto, Baileys, ron o Cheers' },
+            ]
+          },
+          {
+            title: 'Cafés Fríos',
+            items: [
+              { name: 'Americano Frío', price: '$8.200', desc: 'Café espresso y hielo' },
+              { name: 'Moka Frío', price: '$12.500', desc: 'Café, chocolate, leche y hielo' },
+              { name: 'Latte Frío', price: '$11.200', desc: 'Espresso, leche y hielo' },
+              { name: 'Frappé', price: '$13.500', desc: 'Café frío, batido con hielo' },
+            ]
+          }
+        ]
+      },
+      {
+        page: 4,
+        tabLabel: 'Bebidas',
+        type: 'menu',
+        header: 'Bebidas',
+        subtitle: 'Infusiones reconfortantes y opciones refrescantes',
+        sections: [
+          {
+            title: 'Bebidas Calientes',
+            items: [
+              { name: 'Milo', price: '$9.200' },
+              { name: 'Chocolate', price: '$8.500' },
+              { name: 'Chocolate con Masmelos', price: '$9.400' },
+              { name: 'Aromática Natural', price: '$7.500', desc: 'Frutos rojos o frutos secos' },
+              { name: 'Aromática de Sobre', price: '$5.200' },
+              { name: 'Té en Leche', price: '$6.500' },
+              { name: 'Té Chai', price: '$9.600' },
+              { name: 'Colada de Maizena', price: '$8.500' },
+            ]
+          },
+          {
+            title: 'Refrescantes',
+            items: [
+              { name: 'Milo Frío', price: '$11.200' },
+              { name: 'Té Chai Frío', price: '$11.200' },
+              { name: 'Limonada de Coco', price: '$11.500' },
+              { name: 'Limonada Natural', price: '$9.200' },
+              { name: 'Tamarindo Michelada', price: '$10.200' },
+              {
+                name: 'Jugos Naturales',
+                dualPrice: 'Agua $8.200 · Leche $8.600',
+                desc: 'Guanábana, fresa, mora, mango, lulo o maracuyá'
+              },
+              { name: 'Jugos Combinados', price: '$9.200', desc: 'Maracuyá con mango o mora con fresa' },
+              { name: 'Té Hatsu', price: '$9.400' },
+              { name: 'Soda Hatsu', price: '$8.200' },
+              { name: 'Coca-Cola', price: '$6.200' },
+            ]
+          }
+        ]
+      },
+      {
+        page: 5,
+        tabLabel: 'Granizados',
+        type: 'menu',
+        header: 'Granizados & Malteadas',
+        subtitle: 'Cremosos, frutales y con opción de licor',
+        sections: [
+          {
+            title: 'Granizados',
+            items: [
+              { name: 'Glaciar', price: '$13.200', desc: 'Combinación de malteada y granizado de fruta', badge: 'Especial' },
+              { name: 'Granizado de Café', price: '$12.400' },
+              { name: 'Granizado de Milo', price: '$12.900' },
+              { name: 'Granizado de Fruta', price: '$11.500' },
+              { name: 'Granizado con Licor', price: '$17.400', desc: 'Amaretto, brandy, whisky, ron, Baileys o Cheers' },
+            ]
+          },
+          {
+            title: 'Malteadas',
+            items: [
+              { name: 'Malteada Tradicional', price: '$16.500', desc: 'Milo, vainilla, chocolate o frutos del bosque' },
+              { name: 'Malteada Especial', price: '$17.800', desc: 'Oreo, brownie o café' },
+              { name: 'Malteada con Licor', price: '$19.500', desc: 'Amaretto, brandy, whisky, ron, Baileys o Cheers' },
+            ]
+          }
+        ]
+      },
+      {
+        page: 6,
+        tabLabel: 'Panadería',
+        type: 'menu',
+        header: 'Panadería & Helados',
+        subtitle: 'Acompañamientos horneados y copas dulces',
+        sections: [
+          {
+            title: 'Panadería',
+            items: [
+              { name: 'Torta de Piña', price: '$10.200' },
+              { name: 'Torta de Chocolate', price: '$10.400' },
+              { name: 'Torta de Nuez', price: '$10.200' },
+              { name: 'Torta Casera', price: '$10.200' },
+              { name: 'Torta de Zanahoria', price: '$10.200', desc: 'Con queso' },
+              { name: 'Torta de Pan', price: '$10.200' },
+              { name: 'Postres', price: '$10.600', desc: 'Cheesecake, pie de limón o maracuyá, genovesa y tiramisú' },
+              { name: 'Tortas Frías', price: '$10.600', desc: 'Zanahoria, amapola, maracuyá y café moka' },
+              { name: 'Croissant Mantequilla', price: '$7.500' },
+              { name: 'Croissant de Jamón y Queso', price: '$7.800' },
+              { name: 'Pastel de Pollo', price: '$7.800' },
+              { name: 'Almojábana', price: '$5.600' },
+              { name: 'Dedito de Queso', price: '$7.200' },
+              { name: 'Rollo de Canela', price: '$7.200' },
+            ]
+          },
+          {
+            title: 'Helados',
+            items: [
+              { name: 'Affogato', price: '$13.800', desc: 'Café y bola de helado de vainilla' },
+              { name: 'Copa Tentación', price: '$15.800', desc: 'Helado de vainilla, duraznos, nueces, chantilly y salsa de chocolate' },
+              { name: 'Copa Ilusión', price: '$15.800', desc: 'Helado de vainilla, M&M\'s, chantilly y salsa de chocolate' },
+              { name: 'Copa Capricho', price: '$15.800', desc: 'Helado de vainilla, brownie, chantilly, barquillo y salsa de chocolate' },
+              { name: 'Copa Paraíso', price: '$15.800', desc: 'Helado de vainilla, chocolate y frutos del bosque, chantilly, nueces, barquillo y salsa de chocolate' },
+              { name: 'Brownie con Helado', price: '$14.800', desc: 'Brownie caliente con helado de vainilla y chantilly' },
+            ]
+          }
+        ]
+      },
+      {
+        page: 7,
+        tabLabel: 'Tragos',
+        type: 'menu',
+        header: 'Tragos & Cervezas',
+        subtitle: 'Selección de barra para compartir',
+        sections: [
+          {
+            title: 'Tragos',
+            items: [
+              { name: 'Baileys', price: '$21.500' },
+              { name: 'Ron Viejo de Caldas', price: '$13.800' },
+              { name: 'Aguardiente', price: '$11.800' },
+              { name: 'Tequila Olmeca', price: '$21.800' },
+              { name: 'Whisky Old Parr / Buchanan\'s', price: '$29.500' },
+              { name: 'Brandy Domecq', price: '$13.800' },
+              { name: 'Crema de Ron Cheers', price: '$16.200' },
+            ]
+          },
+          {
+            title: 'Cervezas',
+            items: [
+              { name: 'Nacional', price: '$10.200' },
+              { name: 'Importada', price: '$13.200' },
+              { name: 'Artesanal', price: '$12.800' },
+              { name: 'Michelada Nacional', price: '$11.200' },
+              { name: 'Michelada Importada', price: '$14.200' },
+            ]
+          }
+        ]
+      },
+      {
+        page: 8,
+        tabLabel: 'Cócteles',
+        type: 'menu',
+        isLastPage: true,
+        header: 'Cócteles',
+        subtitle: 'Coctelería clásica y creaciones de la casa',
+        sections: [
+          {
+            title: 'Carta de Cócteles',
+            items: [
+              { name: 'Margarita', price: '$30.800', desc: 'Tequila, triple sec y jugo de limón' },
+              { name: 'Fast Sweet', price: '$30.500', desc: 'Trago corto de amaretto, Baileys y whisky' },
+              { name: 'Cosmopolitan', price: '$28.800', desc: 'Vodka, triple sec y jugo de arándanos' },
+              { name: 'Alexander', price: '$30.800', desc: 'Baileys, brandy y helado de vainilla' },
+              { name: 'Martini Chocolate', price: '$30.500', desc: 'Vodka, licor de cacao, Baileys y salsa de chocolate' },
+              { name: 'Daiquirí de Fresa', price: '$28.800', desc: 'Ron blanco, triple sec, granadina y zumo de fresa' },
+              { name: 'Gin Tonic', price: '$26.500', desc: 'Ginebra, agua tónica y rodajas de limón' },
+              { name: 'Ensueño de Café', price: '$21.800', desc: 'Café, bola de helado de vainilla y Baileys', badge: 'Firma de la Casa' },
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ========================================================================
+     * CRISP INLINE SVG BRAND SEAL (PLAZA CAFÉ VINTAGE STAMP)
+     * ========================================================================
+     */
+    function getPlazaSealSVG(sizeClass = 'w-44 h-44', uid = 'main') {
+      return `
+        <svg viewBox="0 0 240 240" class="${sizeClass} drop-shadow-xl" role="img" aria-label="Sello oficial Plaza Café">
+          <defs>
+            <path id="topArc-${uid}" d="M 40,120 A 80,80 0 1,1 200,120" />
+            <path id="bottomArc-${uid}" d="M 44,126 A 76,76 0 0,0 196,126" />
+          </defs>
+          <!-- Outer Charcoal Circle -->
+          <circle cx="120" cy="120" r="116" fill="#1A1817" />
+          <!-- Double Thin Cream Rings -->
+          <circle cx="120" cy="120" r="108" fill="none" stroke="#F4EFE6" stroke-width="2" />
+          <circle cx="120" cy="120" r="102" fill="none" stroke="#F4EFE6" stroke-width="0.9" opacity="0.85" />
+
+          <!-- Curved Top Text -->
+          <text fill="#F4EFE6" font-family="'Playfair Display', Georgia, serif" font-size="14.5" font-weight="700" letter-spacing="1.2">
+            <textPath href="#topArc-${uid}" startOffset="50%" text-anchor="middle">Café 100% Colombiano</textPath>
+          </text>
+
+          <!-- Curved Bottom Text -->
+          <text fill="#F4EFE6" font-family="'Playfair Display', Georgia, serif" font-size="15" font-weight="600" letter-spacing="2.2">
+            <textPath href="#bottomArc-${uid}" startOffset="50%" text-anchor="middle">Desde 2006</textPath>
+          </text>
+
+          <!-- Ornate Vintage Plaque Frame -->
+          <g transform="translate(0, 2)">
+            <path
+              d="M 26,95 L 92,95 C 97,95 101,81 120,81 C 139,81 143,95 148,95 L 214,95 C 218,95 220,101 220,118 C 220,135 218,141 214,141 L 148,141 C 143,141 139,155 120,155 C 101,155 97,141 92,141 L 26,141 C 22,141 20,135 20,118 C 20,101 22,95 26,95 Z"
+              fill="#1A1817" stroke="#F4EFE6" stroke-width="2"
+            />
+            <path
+              d="M 31,100 L 95,100 C 100,100 104,87 120,87 C 136,87 140,100 145,100 L 209,100 C 212,100 214,105 214,118 C 214,131 212,136 209,136 L 145,136 C 140,136 136,149 120,149 C 104,149 100,136 95,136 L 31,136 C 28,136 26,131 26,118 C 26,105 28,100 31,100 Z"
+              fill="none" stroke="#B68D58" stroke-width="1" opacity="0.9"
+            />
+            <text x="120" y="128" text-anchor="middle" fill="#F4EFE6" font-family="'Playfair Display', Georgia, serif" font-size="31" font-weight="800" letter-spacing="0.4">
+              Plaza Café
+            </text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function getCoffeeBeansSVG() {
+      return `
+        <svg viewBox="0 0 64 36" class="w-10 h-6 text-gold/80 mx-auto" fill="none" stroke="currentColor" stroke-width="1.6">
+          <ellipse cx="22" cy="18" rx="9" ry="13" transform="rotate(-24 22 18)" />
+          <path d="M 18,7 C 22,14 20,22 25,29" stroke-linecap="round" />
+          <ellipse cx="42" cy="18" rx="9" ry="13" transform="rotate(24 42 18)" />
+          <path d="M 46,7 C 42,14 44,22 39,29" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    /**
+     * ========================================================================
+     * PAGE HTML RENDERERS
+     * ========================================================================
+     */
+    function renderPageContent(pageNum, side = 'single') {
+      const data = MENU_DATA[pageNum - 1];
+      if (!data) return '';
+
+      if (data.type === 'cover') {
+        return `
+          <div class="cover-sheet relative w-full h-full rounded-r-2xl rounded-l-md overflow-hidden flex flex-col justify-between p-6 sm:p-8 text-parchment">
+            <div class="notebook-spine"></div>
+
+            <!-- Decorative Gold Double Frame -->
+            <div class="pointer-events-none absolute inset-4 left-7 border border-gold/35 rounded-xl"></div>
+            <div class="pointer-events-none absolute inset-5 left-8 border border-gold/15 rounded-lg"></div>
+
+            <!-- Top Location Header -->
+            <div class="relative z-10 text-center pt-3 pl-3">
+              <p class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-gold font-semibold">
+                ${data.subtitle}
+              </p>
+              <div class="w-14 h-px bg-gold/40 mx-auto mt-2.5"></div>
+            </div>
+
+            <!-- Center Brand Seal & Tagline -->
+            <div class="relative z-10 flex flex-col items-center text-center pl-3 my-auto">
+              ${getPlazaSealSVG('w-48 h-48 sm:w-56 sm:h-56', 'cover')}
+              <div class="mt-5">
+                ${getCoffeeBeansSVG()}
+                <p class="mt-2 font-editorial italic text-lg sm:text-xl text-parchment/90 tracking-wide">
+                  ${data.tagline}
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Open Prompt -->
+            <div class="relative z-10 flex flex-col items-center gap-2.5 pb-2 pl-3">
+              <button
+                onclick="nextPage()"
+                class="group px-7 py-3 rounded-full bg-petrol hover:bg-[#365f59] text-parchment border border-gold/45 shadow-lg flex items-center gap-2.5 text-sm font-semibold tracking-wide transition active:scale-95"
+              >
+                <span>Abrir Carta</span>
+                <span class="float-arrow text-gold">→</span>
+              </button>
+              <span class="text-[11px] text-parchment/55 tracking-wide">
+                Desliza como un cuaderno para explorar
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Interior Menu Page
+      const isLeftDesktop = side === 'left';
+      const isRightDesktop = side === 'right';
+      const sheetClass = isLeftDesktop
+        ? 'paper-sheet-left rounded-l-2xl rounded-r-none border-r border-coffee/15'
+        : isRightDesktop
+          ? 'paper-sheet-right rounded-r-2xl rounded-l-none'
+          : 'paper-sheet rounded-r-2xl rounded-l-md';
+
+      const paddingLeftClass = side === 'single' ? 'pl-7 pr-5' : isLeftDesktop ? 'px-7' : 'px-7';
+
+      const sectionsHTML = data.sections.map((section, sIdx) => `
+        <section class="${sIdx > 0 ? 'mt-6' : 'mt-1'}">
+          <div class="flex items-center gap-2.5 mb-3">
+            <h2 class="font-display text-base sm:text-lg font-bold text-petrol tracking-tight shrink-0">
+              ${section.title}
+            </h2>
+            <div class="h-px flex-1 bg-gradient-to-r from-petrol/35 to-transparent"></div>
+          </div>
+
+          <ul class="space-y-2.5">
+            ${section.items.map(item => `
+              <li class="group">
+                <div class="flex items-baseline justify-between gap-1">
+                  <div class="flex items-center flex-wrap gap-1.5">
+                    <span class="font-semibold text-[13.5px] sm:text-[14px] text-espresso leading-snug">
+                      ${item.name}
+                    </span>
+                    ${item.badge ? `
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-terracotta/12 text-terracotta border border-terracotta/30">
+                        ★ ${item.badge}
+                      </span>
+                    ` : ''}
+                  </div>
+                  ${item.price ? `
+                    <div class="dotted-leader"></div>
+                    <span class="price-tabular font-bold text-[13.5px] sm:text-[14px] text-terracotta shrink-0">
+                      ${item.price}
+                    </span>
+                  ` : ''}
+                </div>
+                ${item.dualPrice ? `
+                  <div class="mt-0.5 text-[12px] font-bold text-terracotta price-tabular">
+                    ${item.dualPrice}
+                  </div>
+                ` : ''}
+                ${item.desc ? `
+                  <p class="text-[11.5px] sm:text-[12px] text-coffee/80 leading-snug mt-0.5 pr-4">
+                    ${item.desc}
+                  </p>
+                ` : ''}
+              </li>
+            `).join('')}
+          </ul>
+        </section>
+      `).join('');
+
+      const backClosureHTML = data.isLastPage ? `
+        <div class="mt-7 pt-5 border-t border-gold/35 text-center flex flex-col items-center">
+          ${getPlazaSealSVG('w-20 h-20', 'footer')}
+          <p class="mt-2.5 font-editorial italic text-base text-espresso font-semibold">
+            “Gracias por compartir un buen café con nosotros”
+          </p>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-petrol font-semibold mt-1">
+            C.C. Fundadores · Manizales
+          </p>
+          <p class="text-[10px] text-coffee/65 mt-2.5 max-w-xs leading-relaxed">
+            Precios en COP · El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986).
+          </p>
+          <button
+            onclick="goToPage(1)"
+            class="mt-4 px-5 py-2 rounded-full bg-espresso text-parchment text-xs font-semibold tracking-wide hover:bg-petrol transition active:scale-95 shadow-md"
+          >
+            ↺ Volver al inicio
+          </button>
+        </div>
+      ` : '';
+
+      const showCornerPeel = (side === 'single' || side === 'right') && pageNum < MENU_DATA.length;
+
+      return `
+        <div class="${sheetClass} relative w-full h-full overflow-hidden flex flex-col">
+          ${side === 'single' ? '<div class="notebook-spine"></div>' : ''}
+
+          <!-- Subtle Inner Decorative Frame -->
+          <div class="pointer-events-none absolute inset-2.5 ${side === 'single' ? 'left-5' : ''} border border-gold/20 rounded-xl"></div>
+
+          <!-- Page Header -->
+          <div class="relative z-10 shrink-0 pt-5 pb-3 ${paddingLeftClass} border-b border-gold/25 bg-parchment/60">
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <h1 class="font-display text-2xl sm:text-[26px] font-bold text-espresso leading-none tracking-tight">
+                  ${data.header}
+                </h1>
+                <p class="font-editorial italic text-sm sm:text-[15px] text-coffee/85 mt-1">
+                  ${data.subtitle}
+                </p>
+              </div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-gold/90 price-tabular shrink-0">
+                Pág. ${pageNum}
+              </span>
+            </div>
+          </div>
+
+          <!-- Scrollable Menu Body -->
+          <div class="relative z-10 flex-1 overflow-y-auto paper-scroll py-3.5 ${paddingLeftClass} pb-8">
+            ${sectionsHTML}
+            ${backClosureHTML}
+          </div>
+
+          <!-- Subtle Page Footer -->
+          <div class="relative z-10 shrink-0 py-2 ${paddingLeftClass} border-t border-gold/20 flex items-center justify-between text-[10px] text-coffee/60">
+            <span class="font-display font-semibold text-espresso/75">Plaza Café</span>
+            <span class="tracking-widest uppercase">Café 100% Colombiano</span>
+          </div>
+
+          ${showCornerPeel ? `<div class="corner-peel" onclick="nextPage()" title="Pasar página"></div>` : ''}
+        </div>
+      `;
+    }
+
+    /**
+     * ========================================================================
+     * FLIPBOOK STATE & NAVIGATION ENGINE
+     * ========================================================================
+     */
+    let currentPage = 1; // 1..8
+    let isAnimating = false;
+    let isDesktop = window.innerWidth >= 960;
+
+    const bookContainer = document.getElementById('bookContainer');
+    const categoryNav = document.getElementById('categoryNav');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+
+    // Desktop spreads: [1], [2,3], [4,5], [6,7], [8]
+    function getDesktopSpread(pageNum) {
+      if (pageNum <= 1) return [1];
+      if (pageNum === 2 || pageNum === 3) return [2, 3];
+      if (pageNum === 4 || pageNum === 5) return [4, 5];
+      if (pageNum === 6 || pageNum === 7) return [6, 7];
+      return [8];
+    }
+
+    function renderCategoryPills() {
+      const spread = isDesktop ? getDesktopSpread(currentPage) : [currentPage];
+      categoryNav.innerHTML = MENU_DATA.map(item => {
+        const isActive = spread.includes(item.page);
+        return `
+          <button
+            onclick="goToPage(${item.page})"
+            class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition-all ${
+              isActive
+                ? 'bg-petrol text-parchment border border-gold/50 shadow-sm'
+                : 'text-parchment/70 hover:text-parchment hover:bg-white/10 border border-transparent'
+            }"
+          >
+            ${item.tabLabel}
+          </button>
+        `;
+      }).join('');
+
+      // Keep active pill visible on mobile
+      const activeBtn = categoryNav.querySelector('.bg-petrol');
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function updateControls() {
+      if (isDesktop) {
+        const spread = getDesktopSpread(currentPage);
+        pageIndicator.textContent = spread.length === 2
+          ? `Págs. ${spread[0]}–${spread[1]} / 8`
+          : `Página ${spread[0]} / 8`;
+        btnPrev.disabled = spread[0] <= 1;
+        btnNext.disabled = spread[spread.length - 1] >= 8;
+      } else {
+        pageIndicator.textContent = `Página ${currentPage} / 8`;
+        btnPrev.disabled = currentPage <= 1;
+        btnNext.disabled = currentPage >= 8;
+      }
+      renderCategoryPills();
+    }
+
+    function renderStaticBook() {
+      if (!isDesktop) {
+        // Mobile Single-Page Notebook
+        bookContainer.className = 'relative w-full h-full max-w-[440px] flex items-center justify-center';
+        bookContainer.innerHTML = `
+          <div class="relative w-full h-full">
+            ${currentPage < 8 ? '<div class="paper-stack-edge"></div>' : ''}
+            ${renderPageContent(currentPage, 'single')}
+          </div>
+        `;
+      } else {
+        // Desktop Open Book Spread
+        const spread = getDesktopSpread(currentPage);
+        if (spread.length === 1) {
+          bookContainer.className = 'relative w-[460px] h-full flex items-center justify-center';
+          bookContainer.innerHTML = `
+            <div class="relative w-full h-full">
+              ${spread[0] === 1 ? '<div class="paper-stack-edge"></div>' : ''}
+              ${renderPageContent(spread[0], 'single')}
+            </div>
+          `;
+        } else {
+          bookContainer.className = 'relative w-full h-full flex items-center justify-center';
+          bookContainer.innerHTML = `
+            <div class="relative w-full h-full grid grid-cols-2 rounded-2xl shadow-2xl">
+              <div class="relative w-full h-full overflow-hidden rounded-l-2xl">
+                ${renderPageContent(spread[0], 'left')}
+              </div>
+              <div class="relative w-full h-full overflow-hidden rounded-r-2xl">
+                ${renderPageContent(spread[1], 'right')}
+              </div>
+              <div class="paper-stack-edge"></div>
+            </div>
+          `;
+        }
+      }
+      updateControls();
+    }
+
+    /**
+     * Realistic 3D Page-Turn Transition
+     */
+    function animateToPage(targetPage) {
+      if (isAnimating) return;
+      targetPage = Math.max(1, Math.min(MENU_DATA.length, targetPage));
+
+      if (isDesktop) {
+        const currentSpread = getDesktopSpread(currentPage);
+        const targetSpread = getDesktopSpread(targetPage);
+        if (currentSpread[0] === targetSpread[0]) return;
+
+        const direction = targetSpread[0] > currentSpread[0] ? 'next' : 'prev';
+        const oldPageForLeaf = direction === 'next'
+          ? currentSpread[currentSpread.length - 1]
+          : currentSpread[0];
+
+        currentPage = targetPage;
+        isAnimating = true;
+        renderStaticBook();
+
+        // Create 3D flipping leaf overlay
+        const leaf = document.createElement('div');
+        const isSpreadTarget = targetSpread.length === 2;
+        leaf.className = `flip-leaf-overlay ${direction === 'next' ? 'anim-next-desktop' : 'anim-prev-desktop'}`;
+        if (isSpreadTarget) {
+          leaf.style.width = '50%';
+          leaf.style.left = direction === 'next' ? '50%' : '0%';
+          leaf.style.borderRadius = direction === 'next' ? '0 1rem 1rem 0' : '1rem 0 0 1rem';
+        } else {
+          leaf.style.width = '100%';
+          leaf.style.left = '0';
+          leaf.style.borderRadius = '1rem';
+        }
+
+        leaf.innerHTML = `
+          <div class="flip-leaf-face">
+            ${renderPageContent(oldPageForLeaf, isSpreadTarget ? (direction === 'next' ? 'right' : 'left') : 'single')}
+            <div class="flip-shadow-overlay" style="background: linear-gradient(90deg, rgba(26,24,23,0.22) 0%, transparent 40%);"></div>
+          </div>
+          <div class="flip-leaf-face flip-leaf-back"></div>
+        `;
+
+        bookContainer.appendChild(leaf);
+        setTimeout(() => {
+          leaf.remove();
+          isAnimating = false;
+        }, 670);
+      } else {
+        if (targetPage === currentPage) return;
+        const direction = targetPage > currentPage ? 'next' : 'prev';
+        const oldPage = currentPage;
+
+        currentPage = targetPage;
+        isAnimating = true;
+        renderStaticBook();
+
+        const leaf = document.createElement('div');
+        leaf.className = `flip-leaf-overlay ${direction === 'next' ? 'anim-next-mobile' : 'anim-prev-mobile'}`;
+        leaf.style.borderRadius = '0.375rem 1rem 1rem 0.375rem';
+
+        const leafPageNum = direction === 'next' ? oldPage : targetPage;
+        leaf.innerHTML = `
+          <div class="flip-leaf-face">
+            ${renderPageContent(leafPageNum, 'single')}
+            <div class="flip-shadow-overlay" style="background: linear-gradient(90deg, rgba(26,24,23,0.18) 0%, transparent 35%);"></div>
+          </div>
+          <div class="flip-leaf-face flip-leaf-back"></div>
+        `;
+
+        bookContainer.appendChild(leaf);
+        setTimeout(() => {
+          leaf.remove();
+          isAnimating = false;
+        }, 650);
+      }
+    }
+
+    function nextPage() {
+      if (isDesktop) {
+        const spread = getDesktopSpread(currentPage);
+        const next = spread[spread.length - 1] + 1;
+        if (next <= MENU_DATA.length) animateToPage(next);
+      } else {
+        if (currentPage < MENU_DATA.length) animateToPage(currentPage + 1);
+      }
+    }
+
+    function prevPage() {
+      if (isDesktop) {
+        const spread = getDesktopSpread(currentPage);
+        const prev = spread[0] - 1;
+        if (prev >= 1) animateToPage(prev);
+      } else {
+        if (currentPage > 1) animateToPage(currentPage - 1);
+      }
+    }
+
+    function goToPage(pageNum) {
+      animateToPage(pageNum);
+    }
+
+    /**
+     * ========================================================================
+     * TOUCH SWIPE GESTURES (MOBILE-FIRST, VERTICAL-SCROLL FRIENDLY)
+     * ========================================================================
+     */
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const stageEl = document.getElementById('flipbookStage');
+    stageEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    stageEl.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      // Only trigger page turn on deliberate horizontal swipe
+      if (Math.abs(dx) > Math.abs(dy) * 1.3 && Math.abs(dx) > 45) {
+        if (dx < 0) nextPage();
+        else prevPage();
+      }
+    }, { passive: true });
+
+    /**
+     * ========================================================================
+     * KEYBOARD NAVIGATION (DESKTOP)
+     * ========================================================================
+     */
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !document.getElementById('searchModal').classList.contains('hidden');
+      if (modalOpen) {
+        if (e.key === 'Escape') closeSearchModal();
+        return;
+      }
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    /**
+     * ========================================================================
+     * SEARCH MODAL ENGINE
+     * ========================================================================
+     */
+    const searchModal = document.getElementById('searchModal');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    function openSearchModal() {
+      searchModal.classList.remove('hidden');
+      searchModal.classList.add('flex');
+      searchInput.value = '';
+      renderSearchResults('');
+      setTimeout(() => searchInput.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      searchModal.classList.add('hidden');
+      searchModal.classList.remove('flex');
+    }
+
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) closeSearchModal();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      renderSearchResults(e.target.value);
+    });
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function renderSearchResults(query) {
+      const q = normalizeText(query.trim());
+      const matches = [];
+
+      MENU_DATA.forEach(pageObj => {
+        if (!pageObj.sections) return;
+        pageObj.sections.forEach(sec => {
+          sec.items.forEach(item => {
+            const hay = normalizeText(`${item.name} ${item.desc || ''} ${sec.title}`);
+            if (!q || hay.includes(q)) {
+              matches.push({ ...item, section: sec.title, page: pageObj.page });
+            }
+          });
+        });
+      });
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `
+          <div class="text-center py-8 text-coffee/70 text-sm">
+            No encontramos resultados para "<strong>${query}</strong>".
+          </div>
+        `;
+        return;
+      }
+
+      const displayList = q ? matches : matches.slice(0, 12);
+      searchResults.innerHTML = `
+        ${!q ? '<p class="text-[11px] uppercase tracking-wider text-coffee/60 px-1 pb-1">Sugerencias populares</p>' : ''}
+        ${displayList.map(m => `
+          <button
+            onclick="closeSearchModal(); goToPage(${m.page});"
+            class="w-full text-left p-2.5 rounded-xl bg-parchmentDark/50 hover:bg-petrol/10 border border-gold/20 transition flex items-start justify-between gap-3"
+          >
+            <div>
+              <div class="font-semibold text-sm text-espresso">${m.name}</div>
+              ${m.desc ? `<div class="text-xs text-coffee/75 mt-0.5">${m.desc}</div>` : ''}
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-petrol mt-1">
+                ${m.section} · Pág. ${m.page}
+              </div>
+            </div>
+            <div class="price-tabular font-bold text-sm text-terracotta shrink-0">
+              ${m.price || m.dualPrice}
+            </div>
+          </button>
+        `).join('')}
+      `;
+    }
+
+    /**
+     * ========================================================================
+     * RESPONSIVE RESIZE HANDLER & INITIALIZATION
+     * ========================================================================
+     */
+    window.addEventListener('resize', () => {
+      const nowDesktop = window.innerWidth >= 960;
+      if (nowDesktop !== isDesktop) {
+        isDesktop = nowDesktop;
+        renderStaticBook();
+      }
+    });
+
+    // Boot
+    renderStaticBook();
+  </script>
+</body>
+</html>
